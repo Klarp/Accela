@@ -20,6 +20,7 @@ for (const folder of commandFolders) {
 		const filePath = path.join(commandsPath, file);
 		const { default: command } = await import(pathToFileURL(filePath).href);
 		if ('data' in command && 'execute' in command) {
+			console.log(`Loading application command: /${command.data.name}`);
 			commands.push(command.data.toJSON());
 		} else {
 			console.warn(`The command at ${filePath} is missing a required "data" or "execute" property.`);

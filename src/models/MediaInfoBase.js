@@ -29,19 +29,19 @@ export class MediaInfoBase {
 		this.genres = this.formatGenres(genres);
 		this.startDate = startDate ?? {};
 		this.endDate = endDate ?? {};
-		this.description = this.formatDescription(description);
+		this.description = this.formatDescription(description, siteUrl);
 		this.studios = this.formatStudios(studios?.nodes);
 		this.staff = this.formatStaff(staff?.nodes);
 		this.id = id;
 	}
 
-	formatDescription(description) {
+	formatDescription(description, siteUrl) {
 		if (!description) return 'No description available';
-		return description
-			.replace(/<[^>]*>/g, '')
-			.replace(/\n/g, ' ')
-			.replace(/\s+/g, ' ')
-			.substring(0, 300) + '...';
+
+		const cleanedDescription = description
+			.replace(/<br\s*\/?>/gi, '\n')
+			.replace(/<\/?[a-z][a-z0-9]*(?:\s[^<>]*?)?\s*\/?>/gi, '');
+		return cleanedDescription.length > 500 ? `${cleanedDescription.slice(0, 500)}... [(Read More)](${siteUrl})` : cleanedDescription;
 	}
 
 	formatGenres(genres) {

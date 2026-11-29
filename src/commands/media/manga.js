@@ -1,5 +1,5 @@
 import { SlashCommandBuilder } from 'discord.js';
-import { getAniPage } from '../../utils/mediaFetchers.js';
+import { searchQuery } from '../../services/anilist/searchQuery.js';
 
 export default {
 	cooldown: 5,
@@ -45,6 +45,6 @@ export default {
 		if (mediaStatus) options.status = mediaStatus;
 		if (mediaFormat) options.format = mediaFormat;
 
-		await getAniPage(interaction, options);
+		await searchQuery(interaction, options);
 	},
 };

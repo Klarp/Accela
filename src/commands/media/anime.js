@@ -1,11 +1,11 @@
 import { SlashCommandBuilder } from 'discord.js';
-import { getAniPage } from '../../utils/mediaFetchers.js';
+import { searchQuery } from '../../services/anilist/searchQuery.js';
 
 export default {
 	cooldown: 5,
 	data: new SlashCommandBuilder()
 		.setName('anime')
-		.setDescription('Finds information on a anime (AniList)')
+		.setDescription('Finds information on an anime (AniList)')
 		.addStringOption(option =>
 			option.setName('name')
 				.setDescription('The name of the anime')
@@ -49,6 +49,6 @@ export default {
 		if (mediaStatus) options.status = mediaStatus;
 		if (mediaFormat) options.format = mediaFormat;
 
-		await getAniPage(interaction, options);
+		await searchQuery(interaction, options);
 	},
 };

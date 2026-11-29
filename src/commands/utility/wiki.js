@@ -1,5 +1,6 @@
+// This is my hardcoded quickly built command to allow quick access to wiki articles for use in the osu! Game server
 import { SlashCommandBuilder } from 'discord.js';
-import { wiki_links } from '../../utils/wiki_constants.js';
+import { wiki_links } from '../../utils/wikiConstants.js';
 
 export default {
 	data: new SlashCommandBuilder()

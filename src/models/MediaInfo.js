@@ -1,5 +1,5 @@
 import { EmbedBuilder } from 'discord.js';
-import { MediaInfoBase } from './MediaInfoBase.js';
+import { MediaInfoBase } from './mediaInfoBase.js';
 import { formatDate } from '../utils/formatters.js';
 
 export class AnimeInfo extends MediaInfoBase {

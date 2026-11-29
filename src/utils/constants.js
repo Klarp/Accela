@@ -1,5 +1,3 @@
-import { anilist } from 'anilist';
-
 export const STATUS_NAMES = {
 	'FINISHED': 'Finished',
 	'RELEASING': 'Releasing',
@@ -18,30 +16,3 @@ export const FORMAT_NAMES = {
 	'ONE_SHOT': 'One Shot',
 	'TV_SPECIAL': 'TV Special',
 };
-
-export const createMediaQuery = () => anilist.query.media()
-	.withCoverImage()
-	.withSiteUrl()
-	.withTitles('romaji', 'native', 'english')
-	.withStatus()
-	.withFormat()
-	.withEpisodes()
-	.withVolumes()
-	.withChapters()
-	.withAverageScore()
-	.withGenres()
-	.withStartDate()
-	.withEndDate()
-	.withDescription()
-	.withId()
-	.withStudios({
-		nodes: (node) => node
-			.withName()
-			.withSiteUrl(),
-	})
-	.withStaff({
-		nodes: (node) => node
-			.withName()
-			.withSiteUrl(),
-	})
-	.isAdult();

@@ -1,4 +1,4 @@
-import { AnimeInfo, MangaInfo } from '../models/MediaInfo.js';
+import { AnimeInfo, MangaInfo } from '../models/mediaInfo.js';
 
 export function createMediaInfo(data, type) {
 	if (type === 'ANIME') return new AnimeInfo(data);

@@ -34,7 +34,7 @@ Currently in development.
 
 ## How it works <a name = "working"></a>
 
-Accela uses AniList wrappers to build queries and fetch the requests through the AniList API. Requests are displayed in embeds with a page system allowing multiple results.
+Accela fetches interactions made by the Discord slash commands through the AniList API. Requests are displayed in embeds with a page system allowing multiple results.
 
 Accela is currently under development in Node.JS V24.19.0
 
@@ -87,8 +87,7 @@ What things you need to install the software and how to install them.
    **Keep your bot token private.** Never commit your `.env` file or share
    your token. If it is exposed, reset it in the Discord Developer Portal.
 
-3. Add the bot to your server through the Developer Portal using the
-   `bot` and `applications.commands` scopes.
+3. Add the bot to your server
 
 4. Deploy the slash commands using one of the methods below, then start
    the bot:
@@ -102,13 +101,13 @@ What things you need to install the software and how to install them.
 Deploy commands to a single server for development:
 
 ```sh
-node src/guild_deploy.js
+node src/guildDeploy.js
 ```
 
 Or deploy them globally:
 
 ```sh
-node src/global_deploy.js
+node src/globalDeploy.js
 ```
 
 Run the appropriate deployment command again whenever you change a slash
@@ -118,13 +117,10 @@ some time to appear.
 
 ## Built Using <a name = "built_using"></a>
 + [discord.js](https://github.com/discordjs/discord.js) - Discord.js
-+ [anilist-wrapper](https://github.com/Didas-git/anilist-wrapper) - AniList Wrapper
 + [p-queue](https://github.com/sindresorhus/p-queue) - p-queue
 
 ## Authors <a name = "authors"></a>
 + [@Klarp](https://github.com/Klarp)
-
-See also the list of [contributors](https://github.com/Klarp/Accela/contributors) who participated in this project.
 
 ## Acknowledgements <a name = "acknowledgement"></a>
 + Phil

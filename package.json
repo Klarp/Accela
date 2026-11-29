@@ -1,6 +1,6 @@
 {
   "name": "accela",
-  "version": "4.2.1",
+  "version": "4.3.0-dev.1",
   "description": "Your new anime bot!",
   "type": "module",
   "main": "src/index.js",
@@ -13,7 +13,6 @@
   "author": "Klarp",
   "license": "GPL-3.0-or-later",
   "dependencies": {
-    "anilist": "^0.12.4",
     "discord.js": "^14.19.3",
     "dotenv": "^16.5.0",
     "p-queue": "^10.0.0"

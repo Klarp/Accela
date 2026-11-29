@@ -16,6 +16,26 @@ export async function messageHandler(interaction, content, page) {
 			} catch (error) {
 				console.error('Failed to update media selection:', error);
 			}
+		} else if (i.customId === 'staff_menu') {
+			try {
+				await i.deferUpdate();
+
+				const selection = parseInt(i.values[0]);
+				const newContent = await page.createMessage(selection);
+				await interaction.editReply(newContent);
+			} catch (error) {
+				console.error('Failed to update staff selection:', error);
+			}
+		} else if (i.customId === 'studio_menu') {
+			try {
+				await i.deferUpdate();
+
+				const selection = parseInt(i.values[0]);
+				const newContent = await page.createMessage(selection);
+				await interaction.editReply(newContent);
+			} catch (error) {
+				console.error('Failed to update studio selection:', error);
+			}
 		}
 	});
 
@@ -23,7 +43,7 @@ export async function messageHandler(interaction, content, page) {
 		try {
 			await interaction.editReply({ components: [] });
 		} catch (error) {
-			console.error('Failed to remove media menu:', error);
+			console.error('Failed to remove components:', error);
 		}
 	});
 }

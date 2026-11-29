@@ -4,6 +4,6 @@ export default {
 	name: Events.ClientReady,
 	once: true,
 	execute(client) {
-		console.log(`Entering The Wired with ${client.user.tag}`);
+		console.log(`Client Ready: ${client.user.tag} (ID: ${client.user.id})`);
 	},
 };
