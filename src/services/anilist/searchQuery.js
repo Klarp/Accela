@@ -67,12 +67,8 @@ export async function searchQuery(interaction, options) {
 			throw new Error('Invalid type in options');
 		}
 
-		if (options.version === 'v2') {
-			const mediaContainer = await pageResults.createMessagev2();
-			return messageHandler(interaction, mediaContainer, pageResults, options);
-		}
 		const pageContent = await pageResults.createMessage();
-		return await messageHandler(interaction, pageContent, pageResults, options);
+		return await messageHandler(interaction, pageContent, pageResults);
 	} catch(err) {
 		console.error(`Failed to send information on "${options.search}":`, err);
 		if (interaction.deferred) {

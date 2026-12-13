@@ -41,7 +41,7 @@ export class MediaInfoBase {
 		const cleanedDescription = description
 			.replace(/<br\s*\/?>/gi, '\n')
 			.replace(/<\/?[a-z][a-z0-9]*(?:\s[^<>]*?)?\s*\/?>/gi, '');
-		return cleanedDescription.length > 300 ? `${cleanedDescription.slice(0, 300)}... [(Read More)](${siteUrl})` : cleanedDescription;
+		return cleanedDescription.length > 500 ? `${cleanedDescription.slice(0, 500)}... [(Read More)](${siteUrl})` : cleanedDescription;
 	}
 
 	formatGenres(genres) {

@@ -1,6 +1,5 @@
 import { EmbedBuilder } from 'discord.js';
 import { formatDate } from '../utils/formatters.js';
-import dedent from 'dedent';
 
 export class StaffInfo {
 	constructor(staff = {}) {
@@ -50,7 +49,7 @@ export class StaffInfo {
 			.setTitle(this.fullName || 'Error: Full Name Missing')
 			.setURL(this.siteUrl)
 			.setThumbnail(this.image?.large)
-			.setDescription(dedent`${this.nativeName}
+			.setDescription(`${this.nativeName}
 
 			**Primary Occupations:** ${this.primaryOccupations} | **Language:** ${this.languageV2}
 
@@ -72,7 +71,7 @@ export class StaffInfo {
 		const cleanedDescription = description
 			.replace(/<br\s*\/?>/gi, '\n')
 			.replace(/<\/?[a-z][a-z0-9]*(?:\s[^<>]*?)?\s*\/?>/gi, '');
-		return cleanedDescription.length > 300 ? `${cleanedDescription.slice(0, 300)}... [(Read More)](${siteUrl})` : cleanedDescription;
+		return cleanedDescription.length > 500 ? `${cleanedDescription.slice(0, 500)}... [(Read More)](${siteUrl})` : cleanedDescription;
 	}
 
 	formatOccupations(occupations) {
