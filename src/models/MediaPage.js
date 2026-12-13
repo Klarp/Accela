@@ -15,14 +15,28 @@ export class MediaPage {
 		try {
 			const media = await this.getMedia(pageNumber);
 			const embed = await media.buildEmbed();
-			const menu = this.buildMenu();
+			const menu = this.buildMenu('ani_menu');
 			return { embeds: [embed], components: [menu] };
 		} catch (err) {
-			throw new Error('Failed to create media message', { cause: err });
+			throw new Error('Failed to create media embed message', { cause: err });
 		}
 	}
 
-	buildMenu() {
+	async createMessagev2(pageNumber) {
+		try {
+			const media = await this.getMedia(pageNumber);
+			const container = await media.buildContainer();
+			const menu = this.buildMenu('ani_menuv2');
+
+			return container
+				.addSeparatorComponents((seperator) => seperator)
+				.addActionRowComponents(menu);
+		} catch (err) {
+			throw new Error('Failed to create container message', { cause: err });
+		}
+	}
+
+	buildMenu(customId) {
 		if (!this.data || !Array.isArray(this.data) || this.data.length === 0) {
 			throw new Error('No media available to build menu');
 		}
@@ -40,7 +54,7 @@ export class MediaPage {
 		});
 
 		const selectMenu = new StringSelectMenuBuilder()
-			.setCustomId('ani_menu')
+			.setCustomId(customId)
 			.setPlaceholder('More Results')
 			.addOptions(mediaMenu);
 

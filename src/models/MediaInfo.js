@@ -1,6 +1,7 @@
-import { EmbedBuilder } from 'discord.js';
+import { ContainerBuilder, EmbedBuilder, SectionBuilder } from 'discord.js';
 import { MediaInfoBase } from './mediaInfoBase.js';
 import { formatDate } from '../utils/formatters.js';
+import dedent from 'dedent';
 
 export class AnimeInfo extends MediaInfoBase {
 	constructor(anime) {
@@ -19,7 +20,7 @@ export class AnimeInfo extends MediaInfoBase {
 			.setTitle(`${this.romajiTitle} [${this.nativeTitle}]`)
 			.setURL(this.siteUrl)
 			.setThumbnail(this.coverImage?.large)
-			.setDescription(`${this.englishTitle}
+			.setDescription(dedent`${this.englishTitle}
 
 			**Status:** ${this.status} | **Format:** ${this.format} | **Episodes:** ${this.episodes}
 			**Studio:** ${this.studios} **Average Score:** ${this.averageScore}%
@@ -33,6 +34,38 @@ export class AnimeInfo extends MediaInfoBase {
 			${this.description}`
 				.replace(/\t/g, ''))
 			.setFooter({ text: `AniList ID: ${this.id}` });
+	}
+
+	buildContainer() {
+		const accentColor = parseInt(this.coverImage?.color?.replace('#', '') || '2e51a2', 16);
+
+		const mediaSection = new SectionBuilder()
+			.addTextDisplayComponents((mediaText) =>
+				mediaText.setContent(dedent`
+				### [${this.romajiTitle} [${this.nativeTitle}]](${this.siteUrl})
+				${this.englishTitle}
+
+				**Status:** ${this.status} | **Format:** ${this.format} | **Episodes:** ${this.episodes}
+				**Studio:** ${this.studios} 
+				
+				**Average Score:** ${this.averageScore}%
+			
+				**Genres:** ${this.genres}
+
+				**Start Date:** ${formatDate(this.startDate.year, this.startDate.month, this.startDate.day)}
+				**End Date:** ${formatDate(this.endDate.year, this.endDate.month, this.endDate.day)}
+
+				**Description**
+				${this.description}
+			`),
+			)
+			.setThumbnailAccessory(
+				(thumbnail) => thumbnail.setDescription('Photo of the anime').setURL(this.coverImage?.large),
+			);
+
+		return new ContainerBuilder()
+			.setAccentColor(accentColor)
+			.addSectionComponents(mediaSection);
 	}
 }
 
@@ -54,7 +87,7 @@ export class MangaInfo extends MediaInfoBase {
 			.setTitle(`${this.romajiTitle} [${this.nativeTitle}]`)
 			.setURL(this.siteUrl)
 			.setThumbnail(this.coverImage?.large)
-			.setDescription(`${this.englishTitle}
+			.setDescription(dedent`${this.englishTitle}
 
 			**Status:** ${this.status} | **Format:** ${this.format} | **Average Score:** ${this.averageScore}
 			**Staff:** ${this.staff}
@@ -69,5 +102,36 @@ export class MangaInfo extends MediaInfoBase {
 			${this.description}`
 				.replace(/\t/g, ''))
 			.setFooter({ text: `Anilist ID: ${this.id}` });
+	}
+
+	buildContainer() {
+		const accentColor = parseInt(this.coverImage?.color?.replace('#', '') || '2e51a2', 16);
+
+		const mediaSection = new SectionBuilder()
+			.addTextDisplayComponents((mediaText) =>
+				mediaText.setContent(dedent`
+				### [${this.romajiTitle}[${this.nativeTitle}]](${this.siteUrl})
+				${this.englishTitle}
+
+				**Status:** ${this.status} | **Format:** ${this.format} | **Average Score:** ${this.averageScore}
+				**Staff:** ${this.staff}
+				
+				**Genres:** ${this.genres}
+				**Volumes:** ${this.volumes} | **Chapters:** ${this.chapters}
+
+				**Start Date:** ${formatDate(this.startDate.year, this.startDate.month, this.startDate.day)}
+				**End Date:** ${formatDate(this.endDate.year, this.endDate.month, this.endDate.day)}
+
+				**Description**
+				${this.description}
+			`),
+			)
+			.setThumbnailAccessory(
+				(thumbnail) => thumbnail.setDescription('Photo of the manga').setURL(this.coverImage?.large),
+			);
+
+		return new ContainerBuilder()
+			.setAccentColor(accentColor)
+			.addSectionComponents(mediaSection);
 	}
 }
