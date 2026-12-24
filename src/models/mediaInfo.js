@@ -1,4 +1,4 @@
-import { ContainerBuilder, EmbedBuilder, SectionBuilder } from 'discord.js';
+import { CollapsibleBuilder, ComponentType, ContainerBuilder, EmbedBuilder, SectionBuilder } from 'discord.js';
 import { MediaInfoBase } from './mediaInfoBase.js';
 import { formatDate } from '../utils/formatters.js';
 import dedent from 'dedent';
@@ -9,6 +9,7 @@ export class AnimeInfo extends MediaInfoBase {
 		this.episodes = anime.episodes || 'Unknown';
 	}
 
+	// Deprecated
 	buildEmbed() {
 		return new EmbedBuilder()
 			.setAuthor({
@@ -39,6 +40,19 @@ export class AnimeInfo extends MediaInfoBase {
 	buildContainer() {
 		const accentColor = parseInt(this.coverImage?.color?.replace('#', '') || '2e51a2', 16);
 
+		const descriptionDropdown = new CollapsibleBuilder({
+			items:[
+				{
+					label: 'View Description',
+					description: 'Spoilers possible',
+					components: [{
+						type: ComponentType.TextDisplay,
+						content: this.description,
+					}],
+				},
+			],
+		});
+
 		const mediaSection = new SectionBuilder()
 			.addTextDisplayComponents((mediaText) =>
 				mediaText.setContent(dedent`
@@ -54,9 +68,6 @@ export class AnimeInfo extends MediaInfoBase {
 
 				**Start Date:** ${formatDate(this.startDate.year, this.startDate.month, this.startDate.day)}
 				**End Date:** ${formatDate(this.endDate.year, this.endDate.month, this.endDate.day)}
-
-				**Description**
-				${this.description}
 			`),
 			)
 			.setThumbnailAccessory(
@@ -65,7 +76,9 @@ export class AnimeInfo extends MediaInfoBase {
 
 		return new ContainerBuilder()
 			.setAccentColor(accentColor)
-			.addSectionComponents(mediaSection);
+			.addSectionComponents(mediaSection)
+			.addSeparatorComponents((seperator) => seperator)
+			.addCollapsibleComponents(descriptionDropdown);
 	}
 }
 
@@ -107,6 +120,19 @@ export class MangaInfo extends MediaInfoBase {
 	buildContainer() {
 		const accentColor = parseInt(this.coverImage?.color?.replace('#', '') || '2e51a2', 16);
 
+		const descriptionDropdown = new CollapsibleBuilder({
+			items:[
+				{
+					label: 'View Description',
+					description: 'Spoilers possible',
+					components: [{
+						type: ComponentType.TextDisplay,
+						content: this.description,
+					}],
+				},
+			],
+		});
+
 		const mediaSection = new SectionBuilder()
 			.addTextDisplayComponents((mediaText) =>
 				mediaText.setContent(dedent`
@@ -120,11 +146,8 @@ export class MangaInfo extends MediaInfoBase {
 				**Volumes:** ${this.volumes} | **Chapters:** ${this.chapters}
 
 				**Start Date:** ${formatDate(this.startDate.year, this.startDate.month, this.startDate.day)}
-				**End Date:** ${formatDate(this.endDate.year, this.endDate.month, this.endDate.day)}
-
-				**Description**
-				${this.description}
-			`),
+				**End Date:** ${formatDate(this.endDate.year, this.endDate.month, this.endDate.day)}	
+				`),
 			)
 			.setThumbnailAccessory(
 				(thumbnail) => thumbnail.setDescription('Photo of the manga').setURL(this.coverImage?.large),
@@ -132,6 +155,8 @@ export class MangaInfo extends MediaInfoBase {
 
 		return new ContainerBuilder()
 			.setAccentColor(accentColor)
-			.addSectionComponents(mediaSection);
+			.addSectionComponents(mediaSection)
+			.addSeparatorComponents((seperator) => seperator)
+			.addCollapsibleComponents(descriptionDropdown);
 	}
 }

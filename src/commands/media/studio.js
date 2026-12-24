@@ -3,6 +3,7 @@ import { searchQuery } from '../../services/anilist/searchQuery.js';
 
 export default {
 	cooldown: 5,
+	owner: true,
 	data: new SlashCommandBuilder()
 		.setName('studio')
 		.setDescription('Finds information on a studio and it\'s associated media (AniList)')

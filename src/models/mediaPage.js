@@ -1,4 +1,4 @@
-import { StringSelectMenuOptionBuilder, StringSelectMenuBuilder, ActionRowBuilder } from 'discord.js';
+import { StringSelectMenuOptionBuilder, StringSelectMenuBuilder, ActionRowBuilder, TextDisplayBuilder } from 'discord.js';
 import { createMediaInfo } from '../utils/createMediaInfo.js';
 
 export class MediaPage {
@@ -14,23 +14,15 @@ export class MediaPage {
 	async createMessage(pageNumber) {
 		try {
 			const media = await this.getMedia(pageNumber);
-			const embed = await media.buildEmbed();
-			const menu = this.buildMenu('ani_menu');
-			return { embeds: [embed], components: [menu] };
-		} catch (err) {
-			throw new Error('Failed to create media embed message', { cause: err });
-		}
-	}
-
-	async createMessagev2(pageNumber) {
-		try {
-			const media = await this.getMedia(pageNumber);
 			const container = await media.buildContainer();
-			const menu = this.buildMenu('ani_menuv2');
+			const menu = this.buildMenu('ani_menu');
+			const footer = this.buildFooter();
 
 			return container
 				.addSeparatorComponents((seperator) => seperator)
-				.addActionRowComponents(menu);
+				.addActionRowComponents(menu)
+				.addSeparatorComponents((seperator) => seperator)
+				.addTextDisplayComponents(footer);
 		} catch (err) {
 			throw new Error('Failed to create container message', { cause: err });
 		}
@@ -59,6 +51,10 @@ export class MediaPage {
 			.addOptions(mediaMenu);
 
 		return new ActionRowBuilder().addComponents(selectMenu);
+	}
+
+	buildFooter() {
+		return new TextDisplayBuilder().setContent('-# AniList (Unofficial)');
 	}
 
 	async getMedia(pageNumber) {

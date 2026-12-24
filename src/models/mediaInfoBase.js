@@ -29,7 +29,7 @@ export class MediaInfoBase {
 		this.genres = this.formatGenres(genres);
 		this.startDate = startDate ?? {};
 		this.endDate = endDate ?? {};
-		this.description = this.formatDescription(description, siteUrl);
+		this.description = description || '';
 		this.studios = this.formatStudios(studios?.nodes);
 		this.staff = this.formatStaff(staff?.nodes);
 		this.id = id;

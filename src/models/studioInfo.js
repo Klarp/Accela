@@ -17,6 +17,7 @@ export class StudioInfo {
 		this.media = media ?? {};
 	}
 
+	// Deprecated
 	buildEmbed() {
 		const studioEmbed = new EmbedBuilder()
 			.setAuthor({

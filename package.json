@@ -1,20 +1,18 @@
 {
   "name": "accela",
-  "version": "4.3.0-dev.2",
-  "description": "Your new AniList Discord bot!",
+  "version": "4.3.0-dev.3",
+  "description": "AniList Discord Bot",
   "type": "module",
   "main": "src/index.js",
   "scripts": {
-    "test": "node --test tests/*.test.js",
-    "start": "node .",
-    "link": "eslint .",
-    "dev": "nodemon ."
+    "start": "node ./src/index.js",
+    "dev": "nodemon ./src/index.js"
   },
   "author": "Klarp",
   "license": "GPL-3.0-or-later",
   "dependencies": {
     "dedent": "^1.7.2",
-    "discord.js": "^14.19.3",
+    "discord.js": "^14.29.0",
     "dotenv": "^16.5.0",
     "p-queue": "^10.0.0"
   },

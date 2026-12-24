@@ -1,4 +1,4 @@
-import { StringSelectMenuOptionBuilder, StringSelectMenuBuilder, ActionRowBuilder } from 'discord.js';
+import { StringSelectMenuOptionBuilder, StringSelectMenuBuilder, ActionRowBuilder, TextDisplayBuilder } from 'discord.js';
 import { StaffInfo } from './staffInfo.js';
 
 export class StaffPage {
@@ -14,9 +14,15 @@ export class StaffPage {
 	async createMessage(pageNumber) {
 		try {
 			const staff = await this.getStaff(pageNumber);
-			const embed = await staff.buildEmbed();
+			const container = await staff.buildContainer();
 			const menu = this.buildMenu();
-			return { embeds: [embed], components: [menu] };
+			const footer = this.buildFooter();
+
+			return container
+				.addSeparatorComponents((seperator) => seperator)
+				.addActionRowComponents(menu)
+				.addSeparatorComponents((seperator) => seperator)
+				.addTextDisplayComponents(footer);
 		} catch (err) {
 			throw new Error('Failed to create staff message', { cause: err });
 		}
@@ -50,6 +56,10 @@ export class StaffPage {
 			.addOptions(staffMenu);
 
 		return new ActionRowBuilder().addComponents(selectMenu);
+	}
+
+	buildFooter() {
+		return new TextDisplayBuilder().setContent('-# AniList (Unofficial)');
 	}
 
 	async getStaff(pageNumber) {

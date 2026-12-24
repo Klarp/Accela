@@ -1,4 +1,4 @@
-import { EmbedBuilder } from 'discord.js';
+import { CollapsibleBuilder, ContainerBuilder, EmbedBuilder, SectionBuilder, ComponentType } from 'discord.js';
 import { formatDate } from '../utils/formatters.js';
 import dedent from 'dedent';
 
@@ -30,10 +30,11 @@ export class StaffInfo {
 		this.dateOfBirth = dateOfBirth ?? {};
 		this.dateOfDeath = dateOfDeath ?? {};
 		this.siteUrl = siteUrl || null;
-		this.description = this.formatDescription(description, siteUrl);
+		this.description = description || '';
 		this.id = id;
 	}
 
+	// Deprecated
 	buildEmbed() {
 		const { year, month, day } = this.dateOfDeath;
 		const hasDeathDate = [year, month, day].some(value => value != null);
@@ -66,13 +67,48 @@ export class StaffInfo {
 			.setFooter({ text: `AniList ID: ${this.id}` });
 	}
 
-	formatDescription(description, siteUrl) {
-		if (!description) return 'No description available';
+	buildContainer() {
+		const { year, month, day } = this.dateOfDeath;
+		const hasDeathDate = [year, month, day].some(value => value != null);
+		const deathLine = hasDeathDate
+			? `\n**Date of Death:** ${formatDate(year, month, day)}`
+			: '';
 
-		const cleanedDescription = description
-			.replace(/<br\s*\/?>/gi, '\n')
-			.replace(/<\/?[a-z][a-z0-9]*(?:\s[^<>]*?)?\s*\/?>/gi, '');
-		return cleanedDescription.length > 300 ? `${cleanedDescription.slice(0, 300)}... [(Read More)](${siteUrl})` : cleanedDescription;
+		const descriptionDropdown = new CollapsibleBuilder({
+			items:[
+				{
+					label: 'View Description',
+					components: [{
+						type: ComponentType.TextDisplay,
+						content: this.description,
+					}],
+				},
+			],
+		});
+
+		const staffSection = new SectionBuilder()
+			.addTextDisplayComponents((staffText) =>
+				staffText.setContent(dedent`
+			### ${this.fullName}
+			${this.nativeName}
+
+			**Primary Occupations:** ${this.primaryOccupations} | **Language:** ${this.languageV2}
+
+			**Age:** ${this.age} | **Gender:** ${this.gender}
+			
+			**Hometown:** ${this.homeTown}
+
+			**Date of Birth:** ${formatDate(this.dateOfBirth.year, this.dateOfBirth.month, this.dateOfBirth.day)}${deathLine}
+			`),
+			)
+			.setThumbnailAccessory(
+				(thumbnail) => thumbnail.setDescription('Photo of the staff member').setURL(this.image?.large),
+			);
+
+		return new ContainerBuilder()
+			.addSectionComponents(staffSection)
+			.addSeparatorComponents((seperator) => seperator)
+			.addCollapsibleComponents(descriptionDropdown);
 	}
 
 	formatOccupations(occupations) {

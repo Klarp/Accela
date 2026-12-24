@@ -1,14 +1,11 @@
 import { MessageFlags } from 'discord.js';
 
-export async function messageHandler(interaction, content, page, options) {
-	if (options.version === 'v2') {
-		await interaction.editReply({
-			components: [content],
-			flags: MessageFlags.IsComponentsV2,
-		});
-	} else {
-		await interaction.editReply(content);
-	}
+export async function messageHandler(interaction, content, page) {
+	await interaction.editReply({
+		components: [content],
+		flags: MessageFlags.IsComponentsV2,
+	});
+
 	const response = await interaction.fetchReply();
 
 	const filter = (i) => i.user.id === interaction.user.id;
@@ -21,7 +18,10 @@ export async function messageHandler(interaction, content, page, options) {
 
 				const selection = parseInt(i.values[0]);
 				const newContent = await page.createMessage(selection);
-				await interaction.editReply(newContent);
+				await interaction.editReply({
+					components: [newContent],
+					flags: MessageFlags.IsComponentsV2,
+				});
 			} catch (error) {
 				console.error('Failed to update media selection:', error);
 			}
@@ -31,7 +31,10 @@ export async function messageHandler(interaction, content, page, options) {
 
 				const selection = parseInt(i.values[0]);
 				const newContent = await page.createMessage(selection);
-				await interaction.editReply(newContent);
+				await interaction.editReply({
+					components: [newContent],
+					flags: MessageFlags.IsComponentsV2,
+				});
 			} catch (error) {
 				console.error('Failed to update staff selection:', error);
 			}
@@ -44,19 +47,6 @@ export async function messageHandler(interaction, content, page, options) {
 				await interaction.editReply(newContent);
 			} catch (error) {
 				console.error('Failed to update studio selection:', error);
-			}
-		} else if (i.customId === 'ani_menuv2') {
-			try {
-				await i.deferUpdate();
-
-				const selection = parseInt(i.values[0]);
-				const newContent = await page.createMessagev2(selection);
-				await interaction.editReply({
-					components: [newContent],
-					flags: MessageFlags.IsComponentsV2,
-				});
-			} catch (error) {
-				console.error('Failed to update media selection:', error);
 			}
 		}
 	});
