@@ -8,7 +8,7 @@
     "start": "node ./src/index.js",
     "dev": "nodemon ./src/index.js",
 	"guildDeploy": "node ./src/guildDeploy.js",
-	"globalDeply": "node ./src/globalDeply.js"
+	"globalDeploy": "node ./src/globalDeploy.js"
   },
   "author": "Klarp",
   "license": "GPL-3.0-or-later",
